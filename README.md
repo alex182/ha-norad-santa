@@ -1,0 +1,65 @@
+# NORAD Tracks Santa for Home Assistant
+
+A custom integration that tracks Santa's Christmas Eve flight live, using the
+same route feed the official map at www.noradsanta.org uses.
+
+## Install
+
+Copy `custom_components/norad_santa` into your Home Assistant
+`config/custom_components/` folder, restart, then go to
+**Settings → Devices & services → Add integration → NORAD Tracks Santa**.
+No options are needed. Distances and arrival estimates use your HA home location.
+(You can also add this repo to HACS as a custom repository.)
+
+## Entities (device "Santa")
+
+| Entity | What it shows |
+|---|---|
+| `device_tracker.santa` | Live lat/lon (appears on the HA map), plus altitude, speed and heading attributes |
+| `binary_sensor.santa_in_flight` | On while Santa is delivering |
+| `sensor.santa_status` | `notstarted` / `preparing` / `flying` / `stopped` |
+| `sensor.santa_presents_delivered` | Running gift counter |
+| `sensor.santa_last_stop`, `sensor.santa_next_stop` | City names |
+| `sensor.santa_time_to_next_stop`, `sensor.santa_next_stop_arrival` | Countdown and timestamp |
+| `sensor.santa_stops_visited` | Gift stops visited (total in the attributes) |
+| `sensor.santa_distance_from_home` | km from your HA home |
+| `sensor.santa_speed` | km/h |
+| `sensor.santa_estimated_arrival_near_home` | Scheduled time at the route stop nearest you |
+| `sensor.santa_north_pole_update` | Pre-flight messages |
+| `sensor.santa_altitude`, `sensor.santa_heading` | Disabled by default |
+
+## How the feed works (reverse engineered)
+
+The site's `/map` page loads `/assets/map/embed.html`, an AGI/Cesium tracker
+whose `TrackSantaStartup.js` (module `TrackSanta/TrackSantaData`) reads the feed:
+
+1. `https://route.noradsanta.org/Santa.js` is JSONP `addRootCZMLData([...])`.
+   It maps 15-minute UTC intervals to slice files, e.g. `jpdjn3.js`.
+   It is served with `Cache-Control: max-age=900`.
+2. Each slice, `https://route.noradsanta.org/<name>.js`, is JSONP `addCZMLData([...])`
+   holding CZML packets:
+   - `Santa.position.cartesianVelocity`: `[t, x, y, z, vx, vy, vz, ...]` in
+     ECEF metres from `epoch`, Hermite-interpolated
+   - `route`: `status`, `presents` (linearly interpolated), `previous`, `next`,
+     `remainingTime` and `preparations`, each a list of timed values
+   - numbered stops, each with a name, an ECEF position, an icon
+     (`gift.png`, `play.png` for a video, or `npole.png`) and a
+     `billboard.show` interval whose start is the arrival time
+3. The final, open-ended slice holds every stop of the night. It is used for the
+   home arrival estimate.
+
+The site syncs its clock with `https://functions.noradsanta.org/api/timer`
+(`MM/DD/YYYY HH:MM:SS` UTC). The integration uses HA's own clock instead.
+
+The integration fetches the root index every 15 minutes. It fetches each slice
+once, since slice names change when their content does. Every 30 seconds it
+computes Santa's position locally, so it makes very few requests.
+
+## Tests
+
+```
+pip install pytest-homeassistant-custom-component
+pytest
+```
+
+Unofficial; not affiliated with NORAD. The feed format can change from year to year.
