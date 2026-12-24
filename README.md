@@ -21,6 +21,42 @@ and restart.
 
 No options are needed. Distances and arrival estimates use your HA home location.
 
+## Dashboard cards
+
+The integration ships three cards and loads them for you, so there's nothing to add
+under dashboard resources. After installing, reload the browser once. Then pick them
+from **Add card** (search "Santa"), or use them in YAML:
+
+![Santa tracker cards in flight, before takeoff and after landing](https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/cards.png)
+
+| Card | What it shows |
+|---|---|
+| `custom:norad-santa-card` | Night-sky scene: the sleigh flies across while Santa is delivering and sits parked before and after. Status, live presents counter, last → next stop, countdown, distance from you, speed, stops progress. Tap the scene for the map. |
+| `custom:norad-santa-gifts-card` | A presents counter that ticks up every 100 ms, with the current rate |
+| `custom:norad-santa-eta-card` | Countdown to Santa reaching the stop nearest your home |
+
+```yaml
+type: custom:norad-santa-card
+title: Santa Tracker        # optional
+```
+
+The cards find the integration's entities by themselves. If you renamed entities and
+want to point a card at different ones, override any of them:
+
+```yaml
+type: custom:norad-santa-eta-card
+entities:
+  eta: sensor.my_santa_eta
+  status: sensor.my_santa_status
+```
+
+Keys: `status`, `presents`, `last`, `next`, `nextArrival`, `visited`, `distance`,
+`speed`, `eta`, `prep`, `flying`, `tracker`.
+
+A full example dashboard with the three cards and a map is in
+[`dashboards/santa.yaml`](dashboards/santa.yaml). Animations stop if your device is
+set to reduce motion.
+
 ## Entities (device "Santa")
 
 | Entity | What it shows |

@@ -37,6 +37,10 @@ def _round(v: float | None, n: int = 0) -> float | None:
     return None if v is None else round(v, n) if n else round(v)
 
 
+def _iso(v: datetime | None) -> str | None:
+    return v.isoformat() if v else None
+
+
 def _arrival(d: SantaData) -> datetime | None:
     return d.nearest_stop.arrival if d.nearest_stop else None
 
@@ -53,6 +57,10 @@ SENSORS: tuple[SantaSensorDescription, ...] = (
         device_class=SensorDeviceClass.ENUM,
         options=STATUSES,
         value_fn=lambda d: d.snapshot.status,
+        attrs_fn=lambda d: {
+            "takeoff": _iso(d.snapshot.trip_start),
+            "landing": _iso(d.snapshot.trip_end),
+        },
     ),
     SantaSensorDescription(
         key="presents_delivered",
@@ -60,6 +68,10 @@ SENSORS: tuple[SantaSensorDescription, ...] = (
         native_unit_of_measurement="presents",
         state_class=SensorStateClass.TOTAL_INCREASING,
         value_fn=lambda d: d.snapshot.presents,
+        attrs_fn=lambda d: {
+            "presents_per_second": round(d.snapshot.presents_rate, 1),
+            "as_of": d.snapshot.time.isoformat(),
+        },
     ),
     SantaSensorDescription(
         key="last_stop",

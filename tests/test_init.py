@@ -68,3 +68,26 @@ async def test_config_flow_cannot_connect(hass: HomeAssistant, aioclient_mock) -
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "cannot_connect"}
+
+
+@pytest.mark.freeze_time("2026-12-24T14:12:30+00:00")
+async def test_cards_served_and_loaded(hass: HomeAssistant, feed, hass_client) -> None:
+    from homeassistant.components.frontend import DATA_EXTRA_JS_URL_ES5, DATA_EXTRA_MODULE_URL  # noqa: F401
+    from homeassistant.setup import async_setup_component
+
+    assert await async_setup_component(hass, "http", {})
+    entry = MockConfigEntry(domain=DOMAIN, data={}, unique_id=DOMAIN)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    client = await hass_client()
+    resp = await client.get("/norad_santa_static/norad-santa-cards.js")
+    assert resp.status == 200
+    assert "norad-santa-card" in await resp.text()
+
+    urls = hass.data[DATA_EXTRA_MODULE_URL].urls
+    assert any(u.startswith("/norad_santa_static/norad-santa-cards.js?v=") for u in urls)
+
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    assert not any("norad-santa-cards" in u for u in hass.data[DATA_EXTRA_MODULE_URL].urls)

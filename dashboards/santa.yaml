@@ -1,0 +1,34 @@
+# Example "Santa" dashboard view. In Home Assistant: Settings → Dashboards →
+# Add dashboard → New dashboard from scratch, open it, ⋮ → Edit dashboard →
+# ⋮ → Raw configuration editor, and paste this in.
+views:
+  - title: Santa
+    path: santa
+    icon: mdi:sleigh
+    type: sections
+    max_columns: 3
+    sections:
+      - cards:
+          - type: custom:norad-santa-card
+            title: Santa Tracker
+            grid_options:
+              columns: full
+      - cards:
+          - type: map
+            title: Where's Santa?
+            entities:
+              - entity: device_tracker.santa
+              - entity: zone.home
+            hours_to_show: 24
+            default_zoom: 3
+            theme_mode: dark
+            grid_options:
+              columns: full
+              rows: 6
+      - cards:
+          - type: custom:norad-santa-gifts-card
+            grid_options:
+              columns: full
+          - type: custom:norad-santa-eta-card
+            grid_options:
+              columns: full

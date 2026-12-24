@@ -241,6 +241,7 @@ class SantaSnapshot:
     time: datetime
     status: str | None
     presents: int | None
+    presents_rate: float  # presents per second right now
     previous_stop: str | None
     next_stop: str | None
     remaining_seconds: float | None
@@ -321,6 +322,8 @@ def build_snapshot(
 
     status = property_value(route.get("status"), t)
     presents = property_value(route.get("presents"), t)
+    later = property_value(route.get("presents"), t + timedelta(seconds=1))
+    rate = max(0.0, later - presents) if presents is not None and later is not None else 0.0
 
     lat = lon = alt = speed = heading = None
     state = santa_state(santa["position"], t) if "position" in santa else None
@@ -340,6 +343,7 @@ def build_snapshot(
         time=t,
         status=status,
         presents=int(presents) if presents is not None else None,
+        presents_rate=rate,
         previous_stop=property_value(route.get("previous"), t),
         next_stop=property_value(route.get("next"), t),
         remaining_seconds=property_value(route.get("remainingTime"), t),
