@@ -1,11 +1,14 @@
 {
   "domain": "norad_santa",
   "name": "NORAD Tracks Santa",
-  "codeowners": [],
+  "codeowners": [
+    "@alex182"
+  ],
   "config_flow": true,
-  "documentation": "https://www.noradsanta.org/",
+  "documentation": "https://github.com/alex182/ha-norad-santa",
   "integration_type": "service",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/alex182/ha-norad-santa/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "1.0.0"
