@@ -27,7 +27,7 @@ No options are needed. Distances and arrival estimates use your HA home location
 
 The integration ships three cards and loads them for you, so there's nothing to add
 under dashboard resources. After installing, reload the browser once. Then pick them
-from **Add card** (search "Santa"), or use them in YAML:
+from **Add card** (search "Santa"), or add them in YAML as shown under "Using them".
 
 ### Santa tracker: `custom:norad-santa-card`
 
