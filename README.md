@@ -5,11 +5,21 @@ same route feed the official map at www.noradsanta.org uses.
 
 ## Install
 
-Copy `custom_components/norad_santa` into your Home Assistant
-`config/custom_components/` folder, restart, then go to
-**Settings → Devices & services → Add integration → NORAD Tracks Santa**.
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=alex182&repository=ha-norad-santa&category=integration)
+
+Home Assistant 2026.11 or later: click the badge above. It opens this repository in
+your **Marketplace** and offers to add it as a custom repository of type
+**integration**. The Marketplace needs a GitHub connection for custom repositories.
+Restart, then go to **Settings → Devices & services → Add integration →
+NORAD Tracks Santa**.
+
+Do not add it under **Settings → Apps → Repositories**. That store is for apps
+(formerly add-ons) and rejects integrations with "is not a valid app repository".
+
+Manual install: copy `custom_components/norad_santa` into `config/custom_components/`
+and restart.
+
 No options are needed. Distances and arrival estimates use your HA home location.
-(You can also add this repo to HACS as a custom repository.)
 
 ## Entities (device "Santa")
 
