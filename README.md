@@ -3,6 +3,8 @@
 A custom integration that tracks Santa's Christmas Eve flight live, using the
 same route feed the official map at www.noradsanta.org uses.
 
+<p align="center"><img src="https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/card-tracker.png" alt="Santa tracker card showing the sleigh over a snowy town, presents delivered, last and next stop" width="380"></p>
+
 ## Install
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=alex182&repository=ha-norad-santa&category=integration)
@@ -27,13 +29,35 @@ The integration ships three cards and loads them for you, so there's nothing to 
 under dashboard resources. After installing, reload the browser once. Then pick them
 from **Add card** (search "Santa"), or use them in YAML:
 
-![Santa tracker cards in flight, before takeoff and after landing](https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/cards.png)
+### Santa tracker: `custom:norad-santa-card`
 
-| Card | What it shows |
-|---|---|
-| `custom:norad-santa-card` | Night-sky scene: the sleigh flies across while Santa is delivering and sits parked before and after. Status, live presents counter, last → next stop, countdown, distance from you, speed, stops progress. Tap the scene for the map. |
-| `custom:norad-santa-gifts-card` | A presents counter that ticks up every 100 ms, with the current rate |
-| `custom:norad-santa-eta-card` | Countdown to Santa reaching the stop nearest your home |
+<img src="https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/card-tracker.png" alt="Santa tracker card" width="380">
+
+Night-sky scene: the sleigh flies across while Santa is delivering and sits parked
+before and after. Below it: the live presents counter, last → next stop, a countdown
+to the next stop (or to takeoff), distance from you, speed and stops progress. Tap
+the scene for the map.
+
+### Presents counter: `custom:norad-santa-gifts-card`
+
+<img src="https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/card-gifts.png" alt="Presents counter card" width="380">
+
+Ticks up every 100 ms, with the current rate.
+
+### Arrival near you: `custom:norad-santa-eta-card`
+
+<img src="https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/card-eta.png" alt="Arrival countdown card with a snowy house" width="380">
+
+Countdown to Santa reaching the stop on his route nearest your home.
+
+### Every state, light and dark theme
+
+In flight, preparing for takeoff, and back at the North Pole:
+
+![All cards in each state, light theme](https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/cards.png)
+![All cards in each state, dark theme](https://raw.githubusercontent.com/alex182/ha-norad-santa/main/docs/cards-dark.png)
+
+### Using them
 
 ```yaml
 type: custom:norad-santa-card
