@@ -41,7 +41,6 @@ class SantaTracker(NoradSantaEntity, TrackerEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         s = self.coordinator.data.snapshot
         return {
-            "altitude": round(s.altitude) if s.altitude is not None else None,
             "speed_kmh": round(s.speed * 3.6) if s.speed is not None else None,
             "heading": round(s.heading) if s.heading is not None else None,
             "status": s.status,

@@ -113,15 +113,6 @@ SENSORS: tuple[SantaSensorDescription, ...] = (
         value_fn=lambda d: _round(d.snapshot.speed * 3.6) if d.snapshot.speed is not None else None,
     ),
     SantaSensorDescription(
-        key="altitude",
-        translation_key="altitude",
-        device_class=SensorDeviceClass.DISTANCE,
-        native_unit_of_measurement=UnitOfLength.METERS,
-        state_class=SensorStateClass.MEASUREMENT,
-        entity_registry_enabled_default=False,
-        value_fn=lambda d: _round(d.snapshot.altitude),
-    ),
-    SantaSensorDescription(
         key="heading",
         translation_key="heading",
         native_unit_of_measurement="°",

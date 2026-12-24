@@ -16,10 +16,14 @@
   },
   "entity": {
     "binary_sensor": {
-      "in_flight": { "name": "In flight" }
+      "in_flight": {
+        "name": "In flight"
+      }
     },
     "device_tracker": {
-      "santa": { "name": "Santa" }
+      "santa": {
+        "name": "Santa"
+      }
     },
     "sensor": {
       "status": {
@@ -31,18 +35,39 @@
           "stopped": "Back at the North Pole"
         }
       },
-      "presents_delivered": { "name": "Presents delivered" },
-      "last_stop": { "name": "Last stop" },
-      "next_stop": { "name": "Next stop" },
-      "time_to_next_stop": { "name": "Time to next stop" },
-      "next_stop_arrival": { "name": "Next stop arrival" },
-      "stops_visited": { "name": "Stops visited" },
-      "distance_from_home": { "name": "Distance from home" },
-      "speed": { "name": "Speed" },
-      "altitude": { "name": "Altitude" },
-      "heading": { "name": "Heading" },
-      "arrival_estimate": { "name": "Estimated arrival near home" },
-      "preparations": { "name": "North Pole update" }
+      "presents_delivered": {
+        "name": "Presents delivered"
+      },
+      "last_stop": {
+        "name": "Last stop"
+      },
+      "next_stop": {
+        "name": "Next stop"
+      },
+      "time_to_next_stop": {
+        "name": "Time to next stop"
+      },
+      "next_stop_arrival": {
+        "name": "Next stop arrival"
+      },
+      "stops_visited": {
+        "name": "Stops visited"
+      },
+      "distance_from_home": {
+        "name": "Distance from home"
+      },
+      "speed": {
+        "name": "Speed"
+      },
+      "heading": {
+        "name": "Heading"
+      },
+      "arrival_estimate": {
+        "name": "Estimated arrival near home"
+      },
+      "preparations": {
+        "name": "North Pole update"
+      }
     }
   }
 }

@@ -25,7 +25,7 @@ No options are needed. Distances and arrival estimates use your HA home location
 
 | Entity | What it shows |
 |---|---|
-| `device_tracker.santa` | Live lat/lon (appears on the HA map), plus altitude, speed and heading attributes |
+| `device_tracker.santa` | Live lat/lon (appears on the HA map), plus speed and heading attributes |
 | `binary_sensor.santa_in_flight` | On while Santa is delivering |
 | `sensor.santa_status` | `notstarted` / `preparing` / `flying` / `stopped` |
 | `sensor.santa_presents_delivered` | Running gift counter |
@@ -36,7 +36,7 @@ No options are needed. Distances and arrival estimates use your HA home location
 | `sensor.santa_speed` | km/h |
 | `sensor.santa_estimated_arrival_near_home` | Scheduled time at the route stop nearest you |
 | `sensor.santa_north_pole_update` | Pre-flight messages |
-| `sensor.santa_altitude`, `sensor.santa_heading` | Disabled by default |
+| `sensor.santa_heading` | Disabled by default |
 
 ## How the feed works (reverse engineered)
 
